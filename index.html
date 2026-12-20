@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Çalışma Planı · 21 Aralık 2026 – 4 Ocak 2027</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-padding-top: 82px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    --bg: #F4F5EF;
+    --paper: #FFFFFF;
+    --ink: #172D32;
+    --sub: #506666;
+    --line: #D6DFDA;
+    --green: #096854;
+    --soft: #E7F4EB;
+    --hero: #103D3E;
+    --lime: #DCF594;
+    --lime-ink: #112F2D;
+    --meter: #31AF8B;
+    --danger: #9E2A2B;
+    --danger-bg: #FDF2F2;
+    --danger-line: #E6C6C6;
+
+    /* Flat course badge tokens (light) */
+    --c-vtys-bg: #E3F1F6;
+    --c-vtys-fg: #13546A;
+    --c-kripto-bg: #EFE9F7;
+    --c-kripto-fg: #54327A;
+    --c-gomulu-bg: #F8F0DC;
+    --c-gomulu-fg: #754E12;
+    --c-is-bg: #F8E6E6;
+    --c-is-fg: #7F2626;
+    --c-cs-bg: #E2F2E8;
+    --c-cs-fg: #145A38;
+    --c-ibe-bg: #E6EBF7;
+    --c-ibe-fg: #2B427A;
+    --c-dosya-bg: #EAEFED;
+    --c-dosya-fg: #314845;
+    --c-dinlen-bg: #E7F4EB;
+    --c-dinlen-fg: #096854;
+
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px / 1.65 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  body.dark {
+    --bg: #101B20;
+    --paper: #19292E;
+    --ink: #EDF5EE;
+    --sub: #BAD0CB;
+    --line: #395052;
+    --green: #8AE4BF;
+    --soft: #233F3C;
+    --danger: #F2A6A6;
+    --danger-bg: #352124;
+    --danger-line: #6B3A3E;
+
+    /* Flat course badge tokens (dark) */
+    --c-vtys-bg: #1A3640;
+    --c-vtys-fg: #9FD4E6;
+    --c-kripto-bg: #2E263D;
+    --c-kripto-fg: #D3BBE8;
+    --c-gomulu-bg: #37301E;
+    --c-gomulu-fg: #EAD29A;
+    --c-is-bg: #3A2326;
+    --c-is-fg: #F0B1B1;
+    --c-cs-bg: #1C372B;
+    --c-cs-fg: #9BE0BA;
+    --c-ibe-bg: #222F45;
+    --c-ibe-fg: #B3C6ED;
+    --c-dosya-bg: #243638;
+    --c-dosya-fg: #C3D6D3;
+    --c-dinlen-bg: #233F3C;
+    --c-dinlen-fg: #8AE4BF;
+
+    color-scheme: dark;
+  }
+
+  main, nav, footer {
+    width: min(920px, 94%);
+    margin: auto;
+  }
+
+  /* Sticky Header */
+  header {
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav, .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    padding: 9px 0;
+    flex-wrap: nowrap;
+  }
+
+  nav b {
+    margin-right: auto;
+    white-space: nowrap;
+    font-size: 16px;
+  }
+
+  #meter {
+    height: 3px;
+    background: var(--meter);
+    width: 0%;
+  }
+
+  /* Controls & Buttons */
+  button, select, .link {
+    background: var(--soft);
+    color: var(--green);
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 650;
+    font-size: 15px;
+    padding: 10px 14px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  a:focus-visible,
+  summary:focus-visible,
+  textarea:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  select {
+    min-width: 0;
+    max-width: 52%;
+  }
+
+  a, strong, summary {
+    color: var(--green);
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: var(--lime);
+    color: var(--lime-ink);
+  }
+
+  .btn-lime {
+    background: var(--lime);
+    color: var(--lime-ink);
+  }
+
+  .btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid var(--danger-line);
+  }
+
+  .btn-small {
+    font-size: 14px;
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+
+  /* Hero Card */
+  .hero {
+    background: var(--hero);
+    color: #FFFFFF;
+    padding: clamp(22px, 5vw, 48px);
+    margin: 20px 0;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero svg {
+    width: clamp(94px, 21vw, 200px);
+    position: absolute;
+    right: 3%;
+    top: 12%;
+    opacity: 0.94;
+    pointer-events: none;
+  }
+
+  .hero small,
+  h2 span {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 750;
+    color: var(--lime);
+  }
+
+  h1 {
+    font-size: clamp(27px, 5.7vw, 54px);
+    line-height: 1.07;
+    letter-spacing: -0.045em;
+    margin: 18px 0 22px;
+    width: 73%;
+    color: #FFFFFF;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: #D9EFEB;
+    margin: 0 0 18px;
+    max-width: 62ch;
+  }
+
+  #progress {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D9EFEB;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sections */
+  section {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+    padding: clamp(17px, 4vw, 38px);
+    margin: 16px 0;
+  }
+
+  .filter-card {
+    padding: 16px clamp(17px, 4vw, 28px);
+  }
+
+  h2, h3 {
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    font-size: clamp(23px, 4vw, 32px);
+    margin: 0 0 18px;
+  }
+
+  h2 span {
+    display: block;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  h3 {
+    margin: 28px 0 12px;
+    font-size: 19px;
+  }
+
+  p {
+    margin: 14px 0;
+  }
+
+  section p, section li {
+    max-width: 75ch;
+  }
+
+  .muted {
+    color: var(--sub);
+    font-size: 15px;
+    margin-top: -8px;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.87em;
+    background: var(--soft);
+    color: var(--ink);
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+
+  /* Jump Topics */
+  .topics {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 14px 0 20px;
+  }
+
+  .topics a {
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--green);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .topics a:hover {
+    text-decoration: underline;
+  }
+
+  /* Filter Pills */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .filter-btn {
+    font-size: 14px;
+    padding: 7px 12px;
+    min-height: 38px;
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .filter-btn.active {
+    background: var(--lime);
+    color: var(--lime-ink);
+  }
+
+  .utility-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  /* Responsive Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    margin-top: 8px;
+  }
+
+  td, th {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th, .hint {
+    background: var(--soft);
+  }
+
+  td:first-child {
+    font-weight: 650;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .date-day {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sub);
+  }
+
+  .course-meta {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    color: var(--sub);
+    font-weight: 400;
+  }
+
+  .triple-tag {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--c-is-bg);
+    color: var(--c-is-fg);
+  }
+
+  /* Course Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+    line-height: 1.5;
+  }
+
+  .badge-vtys { background: var(--c-vtys-bg); color: var(--c-vtys-fg); }
+  .badge-kripto { background: var(--c-kripto-bg); color: var(--c-kripto-fg); }
+  .badge-gomulu { background: var(--c-gomulu-bg); color: var(--c-gomulu-fg); }
+  .badge-is { background: var(--c-is-bg); color: var(--c-is-fg); }
+  .badge-cs { background: var(--c-cs-bg); color: var(--c-cs-fg); }
+  .badge-ibe { background: var(--c-ibe-bg); color: var(--c-ibe-fg); }
+  .badge-dosya { background: var(--c-dosya-bg); color: var(--c-dosya-fg); }
+  .badge-dinlen { background: var(--c-dinlen-bg); color: var(--c-dinlen-fg); }
+
+  /* Accordions */
+  details {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0 16px;
+    margin: 12px 0;
+    background: var(--paper);
+  }
+
+  summary {
+    padding: 14px 0;
+    cursor: pointer;
+    font-weight: 680;
+    line-height: 1.4;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 6px;
+    color: var(--green);
+    font-size: 14px;
+  }
+
+  details[open] > summary::before {
+    content: "▾";
+  }
+
+  .sum-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sum-sub {
+    display: block;
+    font-size: 14px;
+    font-weight: 450;
+    color: var(--sub);
+    margin-top: 2px;
+  }
+
+  .day-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  details.all-done {
+    border-left: 4px solid var(--green);
+  }
+
+  details.lesson {
+    border-left: 4px solid var(--green);
+    background: var(--soft);
+  }
+
+  details.lesson[open] {
+    background: var(--paper);
+  }
+
+  details.is-hidden {
+    display: none;
+  }
+
+  .details-body {
+    padding-bottom: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Hint Callout */
+  .hint {
+    border-radius: 14px;
+    padding: 14px;
+    border-left: 4px solid var(--green);
+    font-size: 15px;
+    margin: 14px 0;
+  }
+
+  /* Tasks inside Day Accordions */
+  .task-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    margin: 0;
+    max-width: none;
+  }
+
+  .task-item.is-hidden {
+    display: none;
+  }
+
+  .task-item.is-done {
+    opacity: 0.62;
+    background: var(--soft);
+  }
+
+  .task-item.is-done .task-title,
+  .task-item.is-done .task-desc {
+    text-decoration: line-through;
+  }
+
+  input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+    accent-color: #0B795F;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin: 3px 0 0;
+  }
+
+  .task-body {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+
+  .slot-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sub);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .task-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 680;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .task-desc {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--sub);
+    max-width: 72ch;
+  }
+
+  /* Notes Textarea */
+  .notes-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 28px;
+    margin-bottom: 10px;
+  }
+
+  .notes-head h3 {
+    margin: 0;
+  }
+
+  .save-status {
+    font-size: 13px;
+    color: var(--sub);
+  }
+
+  textarea#personal-notes {
+    width: 100%;
+    min-height: 170px;
+    resize: vertical;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Timer */
+  #timer {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  output#timer-display {
+    font-weight: 700;
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+    min-width: 96px;
+    color: var(--ink);
+  }
+
+  output#timer-display.is-break {
+    color: var(--green);
+  }
+
+  .mode-btn.active {
+    background: var(--lime);
+    color: var(--lime-ink);
+  }
+
+  /* Section Completion Checkbox */
+  .done {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 22px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .done input[type="checkbox"] {
+    margin: 0;
+  }
+
+  /* Tactics List */
+  .tactics-list {
+    padding-left: 1.35em;
+    margin: 10px 0 0;
+  }
+
+  .tactics-list li {
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  .tactics-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  footer {
+    padding: 10px 10px 52px;
+    font-size: 14px;
+    color: var(--sub);
+    text-align: center;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Mobile */
+  @media (max-width: 700px) {
+    body {
+      font-size: 16px;
+    }
+    table, tbody, tr, td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    td {
+      padding: 2px 0;
+      border: none;
+    }
+    td:first-child {
+      color: var(--green);
+    }
+    #s1 td:nth-child(3) {
+      font-size: 14px;
+      color: var(--sub);
+    }
+    .hero svg {
+      top: 12%;
+      width: 23%;
+    }
+    h1 {
+      font-size: clamp(23px, 6.2vw, 38px);
+      width: 75%;
+    }
+    nav button {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    select {
+      font-size: 14px;
+      padding: 8px 10px;
+    }
+    .task-item {
+      padding: 10px;
+    }
+  }
+
+  /* Print */
+  @media print {
+    header, .done, #timer, .link, .filter-card, .topics {
+      display: none !important;
+    }
+    body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-size: 11pt;
+    }
+    section, details {
+      border: none !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+    }
+    details > * {
+      display: block !important;
+    }
+    details.is-hidden,
+    .task-item.is-hidden {
+      display: block !important;
+    }
+    tr, li, .task-item {
+      break-inside: avoid;
+    }
+    .hero {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 0 14px !important;
+    }
+    .hero svg, .hero small, .hero p, #progress {
+      display: none !important;
+    }
+    h1 {
+      color: #000000 !important;
+      width: 100%;
+      margin: 0 0 10px;
+    }
+    a, strong, summary {
+      color: #000000 !important;
+    }
+    a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-size: 8.5pt;
+      color: #444444;
+    }
+    textarea#personal-notes {
+      border: 1px solid #999999;
+      background: #FFFFFF;
+      min-height: 110px;
+    }
+    footer {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <b>Final Planı</b>
+    <select id="nav-select" aria-label="Bölüme git">
+      <option value="bas">Bölüme git ↓</option>
+      <option value="s1">1. Sınav takvimi</option>
+      <option value="s2">2. 5 günlük ana plan</option>
+      <option value="s3">3. Tampon &amp; ilk hafta</option>
+      <option value="s4">4. 3'lü sınav kampı</option>
+      <option value="s5">5. Tuzaklar &amp; notlar</option>
+      <option value="s6">6. Pomodoro 50/10</option>
+    </select>
+    <button id="theme" type="button">Gece</button>
+  </nav>
+  <div id="meter"></div>
+</header>
+
+<main id="bas">
+  <div class="hero">
+    <small>21 ARALIK 2026 – 4 OCAK 2027</small>
+    <h1>Final Çalışma<br>Planı</h1>
+    <svg viewBox="0 0 180 180" aria-hidden="true">
+      <g fill="#98D9C4">
+        <rect x="18" y="18" width="64" height="64" rx="14"></rect>
+        <circle cx="130" cy="50" r="32"></circle>
+        <circle cx="50" cy="130" r="32"></circle>
+        <rect x="98" y="98" width="64" height="64" rx="14"></rect>
+      </g>
+      <path d="M98 118 L120 140 L152 108" fill="none" stroke="#103D3E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <p>7 sınav · 5 günlük ana plan · 2 tampon gün · 4 Ocak 3’lü sınav kampı · 50/10 Pomodoro</p>
+    <div class="row">
+      <a class="link" href="#s2">5 günlük plana git</a>
+      <a class="link" href="#s6">Pomodoro aç</a>
+      <a class="link" href="https://efe-senel.github.io/IBE/final/" target="_blank" rel="noopener noreferrer">İBE Final Notu ↗</a>
+    </div>
+    <div id="progress">0 / 31 görev · 0 / 6 bölüm tamamlandı</div>
+  </div>
+
+  <!-- 01 / 06: Sınav Takvimi -->
+  <section id="s1">
+    <h2><span>01 / 06</span>Sınav takvimi ve ders durumu</h2>
+    <p class="muted">Çalışma sohbetlerinden çıkan gerçek durum ve öncelik haritası.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tarih</th>
+          <th>Ders</th>
+          <th>Mevcut durum</th>
+          <th>Çalışma planı</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>28.12.2026<span class="date-day">Pazartesi</span></td>
+          <td>
+            <span class="badge badge-cs">C#</span> <strong>C# Programlama</strong>
+            <span class="course-meta">%50 Final · Doç. Dr. Emir Öztürk</span>
+          </td>
+          <td>API/CRUD iyi; LINQ JOIN, Auth, Threading/Semaphore, async, NUnit eksik</td>
+          <td>25 Aralık öğleden sonra + 26–27 Aralık (D/Y, boşluk doldurma, kod yazma &amp; tamamlama).</td>
+        </tr>
+        <tr>
+          <td>29.12.2026<span class="date-day">Salı</span></td>
+          <td>
+            <span class="badge badge-vtys">VTYS</span> <strong>Veri Tabanı Yönetim Sistemleri I</strong>
+            <span class="course-meta">Doç. Dr. Altan Mesut · 90 dk</span>
+          </td>
+          <td>Format net; sıfırdan T-SQL (20–27p) + Ders 8/10/14 + 6 tuzak eksik</td>
+          <td>1., 2., 3., 5. gün + 28 Aralık akşamı (<code>VTYS_Final_AI_Paketi.md</code>).</td>
+        </tr>
+        <tr>
+          <td>30.12.2026<span class="date-day">Çarşamba</span></td>
+          <td>
+            <span class="badge badge-ibe">İBE</span> <strong>İnsan Bilgisayar Etkileşimi I</strong>
+          </td>
+          <td>Not hazır</td>
+          <td>29 Aralık akşamı <a href="https://efe-senel.github.io/IBE/final/" target="_blank" rel="noopener noreferrer">İBE Final Notu ↗</a> + 60 dk deneme + Wickens, zihinsel işlem süresi ve KLM.</td>
+        </tr>
+        <tr>
+          <td>31.12.2026<span class="date-day">Perşembe</span></td>
+          <td>
+            <span class="badge badge-is">İS</span> <strong>İşletim Sistemleri I</strong>
+            <span class="course-meta">BLM314 · Silberschatz 8. Baskı</span>
+          </td>
+          <td>Baştan sona (Sanal Bellek yok); Ana Bellek &amp; Ödev-1 tamam; alıştırmalar + Deadlock + 8.7 Seg. with Paging gerek</td>
+          <td>2., 4. gün + 30 Aralık akşamı (D/Y, boşluk doldurma, Gantt, kod, bellek).</td>
+        </tr>
+        <tr>
+          <td>04.01.2027<span class="date-day">Pazartesi</span><span class="triple-tag">3'lü Sınav</span></td>
+          <td>
+            <span class="badge badge-dosya">Dosya Org.</span> <strong>Dosya Organizasyonu</strong>
+            <span class="course-meta">%70 Final (hedef 90+) · Doç. Dr. Emir Öztürk</span>
+          </td>
+          <td>Hafta 9 tamam; Hafta 10–12 + Extendible Hashing &amp; Dosyalama Sistemleri + C++ boşluk doldurma (kapsam yarın son derste kesinleşecek)</td>
+          <td>4. gün + 1–3 Ocak (<code>Hafta10_Simulasyon.html</code>, <code>BTree.html</code>, <code>B#Tree.html</code>, <code>ExtendibleHashing.pdf</code>, <code>final_sinav_provasi.md</code>).</td>
+        </tr>
+        <tr>
+          <td>04.01.2027<span class="date-day">Pazartesi</span><span class="triple-tag">3'lü Sınav</span></td>
+          <td>
+            <span class="badge badge-gomulu">Gömülü</span> <strong>Gömülü Sistem Tasarımı</strong>
+          </td>
+          <td>Kitap + bölüm sonu soruları (hoca cevaplarda çok seçici)</td>
+          <td>5 gün her akşam 1–2 bölüm + bölüm sonu sorularına teknik/tam cevaplar; 2–3 Ocak soru-cevap tekrarı.</td>
+        </tr>
+        <tr>
+          <td>04.01.2027<span class="date-day">Pazartesi</span><span class="triple-tag">3'lü Sınav</span></td>
+          <td>
+            <span class="badge badge-kripto">Kriptoloji</span> <strong>Kriptolojiye Giriş</strong>
+          </td>
+          <td>Kapsam net (sadece Hafta 8–9): S-Box 1. kısım bitti; kalan sadece 5 sf Afin/Ters S-Box + 38 sf AES (MDS, MixColumns, Anahtar Planlama, Brute Force)</td>
+          <td>3., 4., 6. gün + 1 ve 3 Ocak (<a href="kriptoloji-final-notu.html" target="_blank">Kriptoloji Final Notu ↗</a>).</td>
+        </tr>
+      </tbody>
+    </table>
+    <label class="done"><input type="checkbox" class="sec-done" id="sec-s1">Bu bölümü tamamladım</label>
+  </section>
+
+  <!-- Filter & Controls Card -->
+  <section class="filter-card" aria-label="Filtre ve araçlar">
+    <div class="filter-row">
+      <div class="filter-pills" role="group" aria-label="Derse göre filtrele">
+        <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
+        <button type="button" class="filter-btn" data-filter="vtys">VTYS</button>
+        <button type="button" class="filter-btn" data-filter="kripto">Kriptoloji</button>
+        <button type="button" class="filter-btn" data-filter="gomulu">Gömülü</button>
+        <button type="button" class="filter-btn" data-filter="is">İS</button>
+        <button type="button" class="filter-btn" data-filter="cs">C#</button>
+        <button type="button" class="filter-btn" data-filter="ibe">İBE</button>
+        <button type="button" class="filter-btn" data-filter="dosya">Dosya Org.</button>
+      </div>
+      <div class="utility-row">
+        <button type="button" class="btn-small" id="toggle-accordions-btn">Kartları kapat</button>
+        <button type="button" class="btn-small" id="print-btn">Yazdır / PDF</button>
+        <button type="button" class="btn-small btn-danger" id="reset-progress-btn">İlerlemeyi sıfırla</button>
+      </div>
+    </div>
+    <p class="hint" id="empty-filter-msg" hidden>Seçili ders filtresine uygun görev bulunamadı.</p>
+  </section>
+
+  <!-- 02 / 06: 5 Günlük Ana Çalışma Planı -->
+  <section id="s2">
+    <h2><span>02 / 06</span>5 günlük ana çalışma planı (21–25 Aralık)</h2>
+    <p class="muted">Pazartesi geç çıkış ve Çarşamba öğlen dersi gözetilerek ağır bloklar Salı ve Perşembe günlerine yerleştirildi.</p>
+
+    <div class="topics">
+      <a href="#gun1">1. Gün · Pzt</a>
+      <a href="#gun2">2. Gün · Sal</a>
+      <a href="#gun3">3. Gün · Çar</a>
+      <a href="#gun4">4. Gün · Per</a>
+      <a href="#gun5">5. Gün · Cum</a>
+    </div>
+
+    <!-- 1. Gün -->
+    <details class="day-card" data-day="gun1" id="gun1" open>
+      <summary>
+        <span class="sum-main">1. Gün · 21 Aralık Pazartesi<span class="sum-sub">Okuldan geç çıkış · okulda kapsam kontrolü + hafif akşam</span></span>
+        <span class="day-count">0/3</span>
+      </summary>
+      <div class="details-body">
+        <p class="hint">Okuldan geç çıkıyorsun — ağır kod/hesap yok; okulda kapsamı netleştirip akşam quiz + 1 bölüm kitapla bitir.</p>
+        <ul class="task-list">
+          <li class="task-item" data-course="dosya">
+            <input type="checkbox" id="t-g1-kapsam">
+            <label class="task-body" for="t-g1-kapsam">
+              <div class="task-meta">
+                <span class="slot-label">Okulda / Gün İçi</span>
+                <span class="badge badge-dosya">Dosya Org.</span>
+              </div>
+              <div class="task-title">Dosya Org. Kapsam Kontrolü</div>
+              <p class="task-desc">Son tekrar dersinde kesin sınav kapsamını not al (Extendible Hashing &amp; Dosyalama Sistemleri dahil).</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="vtys">
+            <input type="checkbox" id="t-g1-vtys-quiz">
+            <label class="task-body" for="t-g1-vtys-quiz">
+              <div class="task-meta">
+                <span class="slot-label">Akşam (Okul Sonrası)</span>
+                <span class="badge badge-vtys">VTYS I</span>
+              </div>
+              <div class="task-title">Ders 14, Ders 8 ve Ders 10 Quiz Pratiği</div>
+              <p class="task-desc">Veri Ambarı/OLAP (<code>ETL</code>, <code>SSIS</code>/<code>SSAS</code>/<code>SSRS</code>, Star/Snowflake), MySQL (<code>SET DEFAULT ROLE</code>, <code>OLD</code>/<code>NEW</code>, <code>DETERMINISTIC</code>, <code>sys</code>), SQL Server (<code>.mdf</code>/<code>.ldf</code>, <code>SQLCMD</code>, sürümler).</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="gomulu">
+            <input type="checkbox" id="t-g1-gomulu">
+            <label class="task-body" for="t-g1-gomulu">
+              <div class="task-meta">
+                <span class="slot-label">Gece</span>
+                <span class="badge badge-gomulu">Gömülü</span>
+              </div>
+              <div class="task-title">Kitap + Bölüm Sonu Soruları (1 Bölüm)</div>
+              <p class="task-desc">İlk bölümü oku; bölüm sonu sorularına kitaptaki teknik terimlerle eksiksiz cevap çıkar.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 2. Gün -->
+    <details class="day-card" data-day="gun2" id="gun2" open>
+      <summary>
+        <span class="sum-main">2. Gün · 22 Aralık Salı<span class="sum-sub">Tam boş gün · T-SQL üçlüsü + İS sayısal alıştırmalar</span></span>
+        <span class="day-count">0/3</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="vtys">
+            <input type="checkbox" id="t-g2-vtys-tsql">
+            <label class="task-body" for="t-g2-vtys-tsql">
+              <div class="task-meta">
+                <span class="slot-label">Sabah / Öğle</span>
+                <span class="badge badge-vtys">VTYS I</span>
+              </div>
+              <div class="task-title">Sıfırdan T-SQL Üçlüsü (20–27p banko)</div>
+              <p class="task-desc">ER şemasına bakarak yardımsız Skaler Fonksiyon (<code>dbo.</code>, <code>100.0</code>), Prosedür ve <code>AFTER INSERT</code> Trigger (<code>inserted</code> + <code>DELETE</code> + <code>PRINT</code> + <code>CAST(... AS VARCHAR)</code>) yaz.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="is">
+            <input type="checkbox" id="t-g2-is">
+            <label class="task-body" for="t-g2-is">
+              <div class="task-meta">
+                <span class="slot-label">Öğleden Sonra</span>
+                <span class="badge badge-is">İS I</span>
+              </div>
+              <div class="task-title"><code>Ana_Bellek_Alistirmalar.md</code> Sayısal Çözüm</div>
+              <p class="task-desc">D (<code>p</code>/<code>d</code>, iç parçalanma), C (bit/sayfa tablosu boyutu), F (8.21 Segmentasyon <code>d &lt; limit</code>), E (9.25 TLB EAT), B (First/Best/Worst-fit).</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="gomulu">
+            <input type="checkbox" id="t-g2-gomulu">
+            <label class="task-body" for="t-g2-gomulu">
+              <div class="task-meta">
+                <span class="slot-label">Akşam</span>
+                <span class="badge badge-gomulu">Gömülü</span>
+              </div>
+              <div class="task-title">Kitap + Bölüm Sonu Soruları (1–2 Bölüm)</div>
+              <p class="task-desc">Sıradaki 1–2 bölümü oku ve bölüm sonu sorularına tam puanlık teknik cevaplar yaz.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 3. Gün -->
+    <details class="day-card" data-day="gun3" id="gun3" open>
+      <summary>
+        <span class="sum-main">3. Gün · 23 Aralık Çarşamba<span class="sum-sub">Öğlen dersi var · sabah S-Box devam + ders sonrası SQL</span></span>
+        <span class="day-count">0/3</span>
+      </summary>
+      <div class="details-body">
+        <p class="hint">Öğlen okul dersin var — taze kafayla sabah Kriptoloji’yi bitir, dersten sonra SQL pratiğine geç.</p>
+        <ul class="task-list">
+          <li class="task-item" data-course="kripto">
+            <input type="checkbox" id="t-g3-kripto-sbox">
+            <label class="task-body" for="t-g3-kripto-sbox">
+              <div class="task-meta">
+                <span class="slot-label">Sabah (Ders Öncesi)</span>
+                <span class="badge badge-kripto">Kriptoloji</span>
+              </div>
+              <div class="task-title">8. Hafta S-Box Devam PDF</div>
+              <p class="task-desc">Sabit nokta problemi, afin dönüşüm, ters afin dönüşüm, ters S-Box + mod 2 matris çarpımı el hesabı.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="vtys">
+            <input type="checkbox" id="t-g3-vtys-sql">
+            <label class="task-body" for="t-g3-vtys-sql">
+              <div class="task-meta">
+                <span class="slot-label">Ders Sonrası / Akşamüstü</span>
+                <span class="badge badge-vtys">VTYS I</span>
+              </div>
+              <div class="task-title">Çok Tablolu SQL + Tarih (8–19p) &amp; 6 Tuzak</div>
+              <p class="task-desc"><code>JOIN</code>, <code>GROUP BY</code>, <code>COUNT</code>, <code>TOP N</code>, <code>YEAR(Tarih)</code>, <code>CAST(GETDATE() AS DATE)</code> + <code>READ UNCOMMITTED/COMMITTED/SNAPSHOT</code>, <code>4NF</code>, <code>2NF/3NF</code> PK–FK, VTYS disk alanı, <code>EXEC()</code> vs <code>CALL</code>.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="gomulu">
+            <input type="checkbox" id="t-g3-gomulu">
+            <label class="task-body" for="t-g3-gomulu">
+              <div class="task-meta">
+                <span class="slot-label">Akşam</span>
+                <span class="badge badge-gomulu">Gömülü</span>
+              </div>
+              <div class="task-title">Kitap + Bölüm Sonu Soruları (1–2 Bölüm)</div>
+              <p class="task-desc">Sıradaki 1–2 bölümü oku ve bölüm sonu sorularına tam puanlık teknik cevaplar yaz.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 4. Gün -->
+    <details class="day-card" data-day="gun4" id="gun4" open>
+      <summary>
+        <span class="sum-main">4. Gün · 24 Aralık Perşembe<span class="sum-sub">Tam boş gün · AES + Dosya Org. Hafta 10 + İS tuzaklar</span></span>
+        <span class="day-count">0/4</span>
+      </summary>
+      <div class="details-body">
+        <p class="hint">Tam gün boş + İBE notun hazır — gün içi AES ve Dosya Org. Hafta 10, akşam İS tuzaklar &amp; kitap.</p>
+        <ul class="task-list">
+          <li class="task-item" data-course="kripto">
+            <input type="checkbox" id="t-g4-kripto-aes">
+            <label class="task-body" for="t-g4-kripto-aes">
+              <div class="task-meta">
+                <span class="slot-label">Sabah / Öğle</span>
+                <span class="badge badge-kripto">Kriptoloji</span>
+              </div>
+              <div class="task-title">9. Hafta AES + Anahtar Planlama</div>
+              <p class="task-desc"><code>9.AES devam.pdf</code> (durum matrisi, <code>SubBytes</code>, <code>ShiftRows</code>, <code>MixColumns</code>/MDS Singleton, <code>AddRoundKey</code>, Anahtar Planlama <code>RotWord</code>/<code>SubWord</code>/<code>RCon</code>, AES-128 Brute Force hesabı).</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="dosya">
+            <input type="checkbox" id="t-g4-dosya">
+            <label class="task-body" for="t-g4-dosya">
+              <div class="task-meta">
+                <span class="slot-label">Öğleden Sonra</span>
+                <span class="badge badge-dosya">Dosya Org.</span>
+              </div>
+              <div class="task-title">10. Haftayı Tamamla</div>
+              <p class="task-desc">Parça 1–3 kontrol soruları, <code>Hafta10_Simulasyon.html</code> ile ISAM taşma zinciri (<code>Normal &lt; k &lt;= Taşma</code>) ve Parça 4 B-Ağacı (<code>BTree.html</code>).</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="is">
+            <input type="checkbox" id="t-g4-is">
+            <label class="task-body" for="t-g4-is">
+              <div class="task-meta">
+                <span class="slot-label">Akşamüstü</span>
+                <span class="badge badge-is">İS I</span>
+              </div>
+              <div class="task-title">8.7 Seg. with Paging + Deadlock + D/Y Tuzakları</div>
+              <p class="task-desc">8.7 Segmentation with Paging mantığı/çevrimi, Deadlock (4 şart, Banker’s Algorithm güvenli sıra, RAG) ve D/Y–boşluk doldurma tuzakları (<code>Ana_Bellek_Notlari.md</code>: Dinamik yükleme vs DLL, <code>v/i</code> biti, PTBR/PCB) + Swapping/RR Context Switch.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="gomulu">
+            <input type="checkbox" id="t-g4-gomulu">
+            <label class="task-body" for="t-g4-gomulu">
+              <div class="task-meta">
+                <span class="slot-label">Akşam</span>
+                <span class="badge badge-gomulu">Gömülü</span>
+              </div>
+              <div class="task-title">Kitap + Bölüm Sonu Soruları (Son Bölümler)</div>
+              <p class="task-desc">Sıradaki 1–2 bölümü okuyup bölüm sonu sorularının teknik cevaplarını çıkar.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 5. Gün -->
+    <details class="day-card" data-day="gun5" id="gun5" open>
+      <summary>
+        <span class="sum-main">5. Gün · 25 Aralık Cuma<span class="sum-sub">VTYS tam prova + C# backend eksikleri + kitap bitiş</span></span>
+        <span class="day-count">0/3</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="vtys">
+            <input type="checkbox" id="t-g5-vtys">
+            <label class="task-body" for="t-g5-vtys">
+              <div class="task-meta">
+                <span class="slot-label">Sabah / Öğle</span>
+                <span class="badge badge-vtys">VTYS I</span>
+              </div>
+              <div class="task-title">Tam Karma Final Provası</div>
+              <p class="task-desc"><code>VTYS_Final_AI_Paketi.md</code> ile süre tutarak 12 test + 1 normalleştirme + DDL + SQL + T-SQL üçlüsü.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="cs">
+            <input type="checkbox" id="t-g5-cs">
+            <label class="task-body" for="t-g5-cs">
+              <div class="task-meta">
+                <span class="slot-label">Öğleden Sonra</span>
+                <span class="badge badge-cs">C#</span>
+              </div>
+              <div class="task-title">C# Eksikler (1. Tur — Backend)</div>
+              <p class="task-desc">Many-to-Many &amp; ara tablolar, LINQ JOIN/Lambda, Basic Authentication &amp; Authorization (<code>SongApp</code> / <code>SongApiSifirdan</code>).</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="gomulu">
+            <input type="checkbox" id="t-g5-gomulu">
+            <label class="task-body" for="t-g5-gomulu">
+              <div class="task-meta">
+                <span class="slot-label">Akşam</span>
+                <span class="badge badge-gomulu">Gömülü</span>
+              </div>
+              <div class="task-title">Kitabı &amp; Bölüm Sonu Sorularını Bitir</div>
+              <p class="task-desc">Kalan son bölümleri tamamla; tüm bölüm sonu soru-cevap setini 2–3 Ocak tekrarına hazırla.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <label class="done"><input type="checkbox" class="sec-done" id="sec-s2">Bu bölümü tamamladım</label>
+  </section>
+
+  <!-- 03 / 06: Tampon Günler & İlk Sınav Haftası -->
+  <section id="s3">
+    <h2><span>03 / 06</span>Tampon günler ve ilk sınav haftası (26–31 Aralık)</h2>
+    <p class="muted">C# 2 günlük kapanış ve 4 gün üst üste sınav akşamlarında sadece hedefli tekrar.</p>
+
+    <details class="day-card" data-day="g6" id="g6" open>
+      <summary>
+        <span class="sum-main">6. Gün · 26 Aralık Cumartesi<span class="sum-sub">C# 2.–3. tur + Kriptoloji el hesabı ısıtma</span></span>
+        <span class="day-count">0/3</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="cs">
+            <input type="checkbox" id="t-g6-cs1">
+            <label class="task-body" for="t-g6-cs1">
+              <div class="task-meta">
+                <span class="slot-label">Sabah / Öğle</span>
+                <span class="badge badge-cs">C#</span>
+              </div>
+              <div class="task-title">C# Zor Noktalar (2. Tur)</div>
+              <p class="task-desc">Threading, Race Condition, Semaphore (7. hafta) + <code>async</code>/<code>await</code>/<code>Task</code> kod çıktısı tahmini + Interface imzaları &amp; HTTP durum kodları / Generic Response yardımsız yazma.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="cs">
+            <input type="checkbox" id="t-g6-cs2">
+            <label class="task-body" for="t-g6-cs2">
+              <div class="task-meta">
+                <span class="slot-label">Öğleden Sonra</span>
+                <span class="badge badge-cs">C#</span>
+              </div>
+              <div class="task-title">C# Test &amp; Diğerleri (3. Tur)</div>
+              <p class="task-desc">NUnit / Unit Test (9. hafta: giriş, null/yaş kontrolleri) + DLL/Class Library + <code>Path</code>/<code>File</code>/<code>Directory</code> + GUI (WinForms/WPF/WinUI) hızlı tekrar.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="kripto">
+            <input type="checkbox" id="t-g6-kripto">
+            <label class="task-body" for="t-g6-kripto">
+              <div class="task-meta">
+                <span class="slot-label">Akşam</span>
+                <span class="badge badge-kripto">Kriptoloji</span>
+              </div>
+              <div class="task-title">Bağımsız El Hesabı Isıtma</div>
+              <p class="task-desc">Kuvvet tablosundan ters eleman &amp; S-Box, mod 2 matris ve 1 AES turu (asistansız çöz).</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="day-card" data-day="g7" id="g7" open>
+      <summary>
+        <span class="sum-main">7. Gün · 27 Aralık Pazar<span class="sum-sub">C# tam prova günü</span></span>
+        <span class="day-count">0/1</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="cs">
+            <input type="checkbox" id="t-g7-cs">
+            <label class="task-body" for="t-g7-cs">
+              <div class="task-meta">
+                <span class="slot-label">Tüm Gün</span>
+                <span class="badge badge-cs">C#</span>
+              </div>
+              <div class="task-title">C# Tam Prova &amp; Erken Uyku</div>
+              <p class="task-desc">Emir Öztürk GitHub kodları üzerinden D/Y, boşluk doldurma, boşluk doldurmalı kod ve sıfırdan kısa kod yazma provası + <code>async</code>/LINQ son tekrar.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="day-card" data-day="a28" id="a28" open>
+      <summary>
+        <span class="sum-main">28 Aralık Pazartesi<span class="sum-sub">Sınav: C# Programlama</span></span>
+        <span class="day-count">0/1</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="vtys">
+            <input type="checkbox" id="t-a28-vtys">
+            <label class="task-body" for="t-a28-vtys">
+              <div class="task-meta">
+                <span class="slot-label">Sınav Akşamı</span>
+                <span class="badge badge-vtys">VTYS I</span>
+              </div>
+              <div class="task-title">VTYS Son Isınma</div>
+              <p class="task-desc">1 sıfırdan T-SQL üçlüsü + 10 SQL/tarih sorgusu + 6 tuzak &amp; 12 çıkmış test kalıbı kontrolü.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="day-card" data-day="a29" id="a29" open>
+      <summary>
+        <span class="sum-main">29 Aralık Salı<span class="sum-sub">Sınav: VTYS I</span></span>
+        <span class="day-count">0/1</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="ibe">
+            <input type="checkbox" id="t-a29-ibe">
+            <label class="task-body" for="t-a29-ibe">
+              <div class="task-meta">
+                <span class="slot-label">Sınav Akşamı</span>
+                <span class="badge badge-ibe">İBE I</span>
+              </div>
+              <div class="task-title">İBE Site Turu + 60 dk Deneme</div>
+              <p class="task-desc"><a href="https://efe-senel.github.io/IBE/final/" target="_blank" rel="noopener noreferrer">efe-senel.github.io/IBE/final/ ↗</a> 01–07 bölümler + Gestalt tahminleri + 08. bölüm 60 dk deneme (kağıda, süre tutarak) + Wickens, zihinsel işlem süresi ve KLM hesabını ezberden 1 kez yaz.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="day-card" data-day="a30" id="a30" open>
+      <summary>
+        <span class="sum-main">30 Aralık Çarşamba<span class="sum-sub">Sınav: İBE I</span></span>
+        <span class="day-count">0/1</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="is">
+            <input type="checkbox" id="t-a30-is">
+            <label class="task-body" for="t-a30-is">
+              <div class="task-meta">
+                <span class="slot-label">Sınav Akşamı</span>
+                <span class="badge badge-is">İS I</span>
+              </div>
+              <div class="task-title">İS Tam Format Tekrarı (D/Y · Gantt · Kod · Bellek)</div>
+              <p class="task-desc"><strong>Bellek:</strong> <code>Ana_Bellek_Alistirmalar.md</code> (<code>p</code>/<code>d</code>, 8.21 Segmentasyon, TLB EAT, 8.7 Seg. with Paging). <strong>Gantt &amp; Kod:</strong> Ödev-1 (Aging/Gantt, Peterson/Semaphore, Swapping+RR). <strong>Deadlock &amp; D/Y:</strong> Banker’s 1 örnek, 4 şart + <code>Ana_Bellek_Notlari.md</code> tuzakları.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="day-card" data-day="a31" id="a31" open>
+      <summary>
+        <span class="sum-main">31 Aralık Perşembe<span class="sum-sub">Sınav: İşletim Sistemleri I</span></span>
+        <span class="day-count">0/1</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="dinlen">
+            <input type="checkbox" id="t-a31-dinlen">
+            <label class="task-body" for="t-a31-dinlen">
+              <div class="task-meta">
+                <span class="slot-label">Sınav Akşamı</span>
+                <span class="badge badge-dinlen">Dinlenme</span>
+              </div>
+              <div class="task-title">Dinlen</div>
+              <p class="task-desc">4 gün üst üste sınav sonrası zihni toparla; 1–3 Ocak 3’lü sınav kampına enerjik başla.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <label class="done"><input type="checkbox" class="sec-done" id="sec-s3">Bu bölümü tamamladım</label>
+  </section>
+
+  <!-- 04 / 06: 4 Ocak 3'lü Sınav Kampı -->
+  <section id="s4">
+    <h2><span>04 / 06</span>4 Ocak 3’lü sınav kampı (1–3 Ocak 2027)</h2>
+    <p class="muted">04.01.2027 Pazartesi aynı gün: Dosya Organizasyonu · Gömülü Sistem Tasarımı · Kriptolojiye Giriş.</p>
+
+    <details class="day-card" data-day="ocak1" id="ocak1" open>
+      <summary>
+        <span class="sum-main">1 Ocak Cuma<span class="sum-sub">Dosya Org. yerleştirme + Kriptoloji el hesabı kampı</span></span>
+        <span class="day-count">0/2</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="dosya">
+            <input type="checkbox" id="t-o1-dosya">
+            <label class="task-body" for="t-o1-dosya">
+              <div class="task-meta">
+                <span class="slot-label">Sabah / Öğle</span>
+                <span class="badge badge-dosya">Dosya Org.</span>
+              </div>
+              <div class="task-title">11. &amp; 12. Hafta Yerleştirme Pratiği</div>
+              <p class="task-desc">B-Tree silme 4 kuralı, <code>B#Tree.html</code> ile <code>M_k = floor((r+1)/n)</code> formülü, B+ (<code>&lt;=</code> sola) vs Simple Prefix B+ (<code>&gt;=</code> sağa) ayraç soruları + Cichelli backtracking.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="kripto">
+            <input type="checkbox" id="t-o1-kripto">
+            <label class="task-body" for="t-o1-kripto">
+              <div class="task-meta">
+                <span class="slot-label">Öğleden Sonra</span>
+                <span class="badge badge-kripto">Kriptoloji</span>
+              </div>
+              <div class="task-title">Kriptoloji Bağımsız El Hesabı Kampı</div>
+              <p class="task-desc">Permütasyon/kombinasyon, mod 2 matris, kuvvet tablosundan ters eleman &amp; S-Box, afin/ters S-Box, AES tur işlemleri ve AES Anahtar Planlama sorularını yardımsız çöz.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="day-card" data-day="ocak2" id="ocak2" open>
+      <summary>
+        <span class="sum-main">2 Ocak Cumartesi<span class="sum-sub">C++ boşluk doldurma + Gömülü özetler</span></span>
+        <span class="day-count">0/2</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="dosya">
+            <input type="checkbox" id="t-o2-dosya">
+            <label class="task-body" for="t-o2-dosya">
+              <div class="task-meta">
+                <span class="slot-label">Sabah / Öğle</span>
+                <span class="badge badge-dosya">Dosya Org.</span>
+              </div>
+              <div class="task-title">C++ Boşluk Doldurma + Extendible Hashing &amp; Dosyalama</div>
+              <p class="task-desc"><code>Hafta9–12.pdf</code> sonlarındaki C++ kodları, <code>ExtendibleHashing.pdf</code>/<code>DinamikHashing.pdf</code> + Dosyalama Sistemleri ve <code>final_sinav_provasi.md</code> tam sınav provası.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="gomulu">
+            <input type="checkbox" id="t-o2-gomulu">
+            <label class="task-body" for="t-o2-gomulu">
+              <div class="task-meta">
+                <span class="slot-label">Akşam</span>
+                <span class="badge badge-gomulu">Gömülü</span>
+              </div>
+              <div class="task-title">Bölüm Sonu Soruları Tekrarı (Seçici Cevap Odaklı)</div>
+              <p class="task-desc">Çıkardığın tüm bölüm sonu sorularını ve kitaptaki birebir teknik tanımları eksiksiz tekrar et.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="day-card" data-day="ocak3" id="ocak3" open>
+      <summary>
+        <span class="sum-main">3 Ocak Pazar<span class="sum-sub">3 ders karma son tekrar + erken uyku</span></span>
+        <span class="day-count">0/3</span>
+      </summary>
+      <div class="details-body">
+        <ul class="task-list">
+          <li class="task-item" data-course="gomulu">
+            <input type="checkbox" id="t-o3-gomulu">
+            <label class="task-body" for="t-o3-gomulu">
+              <div class="task-meta">
+                <span class="slot-label">Sabah</span>
+                <span class="badge badge-gomulu">Gömülü</span>
+              </div>
+              <div class="task-title">Bölüm Sonu Soruları Son Tur (Yazarak Kontrol)</div>
+              <p class="task-desc">En kritik bölüm sonu sorularını ve anahtar teknik terimleri ezberden kontrol et.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="kripto">
+            <input type="checkbox" id="t-o3-kripto">
+            <label class="task-body" for="t-o3-kripto">
+              <div class="task-meta">
+                <span class="slot-label">Öğle</span>
+                <span class="badge badge-kripto">Kriptoloji</span>
+              </div>
+              <div class="task-title">Formül &amp; 3 Kritik El Hesabı</div>
+              <p class="task-desc">1 S-Box, 1 Afin/Ters S-Box, 1 AES tur &amp; anahtar planlama sorusunu kağıda çöz.</p>
+            </label>
+          </li>
+          <li class="task-item" data-course="dosya">
+            <input type="checkbox" id="t-o3-dosya">
+            <label class="task-body" for="t-o3-dosya">
+              <div class="task-meta">
+                <span class="slot-label">Akşam</span>
+                <span class="badge badge-dosya">Dosya Org.</span>
+              </div>
+              <div class="task-title">Son Tuzak Kontrolü &amp; Erken Uyku</div>
+              <p class="task-desc">Master–Transaction (<code>Kod 2</code>), ISAM (<code>Normal &lt; k &lt;= Taşma</code>), B# (<code>M_k</code> köke taşınır) ve B+/Simple Prefix ayraç farkını kontrol edip erken uyu.</p>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <label class="done"><input type="checkbox" class="sec-done" id="sec-s4">Bu bölümü tamamladım</label>
+  </section>
+
+  <!-- 05 / 06: Sınav Tuzakları & Kişisel Notlar -->
+  <section id="s5">
+    <h2><span>05 / 06</span>Sınav tuzakları ve kişisel notlar</h2>
+    <p class="muted">Çalışma sohbetlerinden yakalanan puan kurtaran detaylar — üstüne tıklayıp aç.</p>
+
+    <details class="lesson">
+      <summary><span class="sum-main"><span class="badge badge-vtys">VTYS</span> Isolation, 4NF, disk alanı, EXEC() ve Trigger kalıbı</span></summary>
+      <div class="details-body">
+        <p><code>READ UNCOMMITTED</code> (beklemez, Dirty Read) vs <code>READ COMMITTED</code> (bekler); çok-değerli bağımlılık <code>4NF</code>; VTYS düz dosyadan <em>fazla</em> yer kaplar; <code>EXEC()</code> vs <code>CALL</code>; <code>AFTER INSERT</code> Trigger (<code>inserted</code> → <code>DELETE</code> → <code>PRINT</code> + <code>CAST</code>).</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="sum-main"><span class="badge badge-dosya">Dosya Org.</span> Kod 2, ISAM taşma, B# köke taşıma ve ayraç yönleri</span></summary>
+      <div class="details-body">
+        <p>Master–Transaction eşit anahtarda <code>Kod 2</code> → hem hata hem ana kayıt yazılır; ISAM <code>Normal &lt; k &lt;= Taşma</code> → doğrudan taşma zincirine; B#'da <code>M_k</code> yaprakta kalmaz köke taşınır; B+ (<code>&lt;=</code> sola) vs Simple Prefix B+ (<code>&gt;=</code> sağa); <strong>Extendible Hashing &amp; Dosyalama Sistemleri</strong> unutulmasın.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="sum-main"><span class="badge badge-is">İS</span> D/Y &amp; Boşluk Doldurma tuzakları, Deadlock ve 8.7</span></summary>
+      <div class="details-body">
+        <p>Dinamik yükleme OS desteği gerektirmez, DLL gerektirir; <code>v/i</code> biti sayfa bazında; çalışmayan sürecin PTBR’si PCB’de; Segmentasyon <code>d &lt; limit</code> (eşitlikte trap); Deadlock 4 şart &amp; Banker’s Safe State; 8.7 Segmentation with Paging.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="sum-main"><span class="badge badge-kripto">Kriptoloji</span> Bağımsız el hesabı zorunluluğu</span></summary>
+      <div class="details-body">
+        <p>İşlemleri mutlaka <strong>kendi elinle</strong> çöz (mod 2 matris, kuvvet tablosundan ters eleman, AES anahtar planlama).</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="sum-main"><span class="badge badge-cs">C#</span> D/Y, boşluk doldurma, kod yazma &amp; tamamlama — async, Semaphore, NUnit</span></summary>
+      <div class="details-body">
+        <p>Sınavda D/Y, boşluk doldurma, kod yazma ve boşluk doldurmalı kod gelir. <code>async</code>/<code>await</code>/<code>Task</code> çalışma sırası ve dönüş tiplerini kağıt üzerinde izle; 7. hafta Semaphore ve 9. hafta NUnit örneklerini atlama.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="sum-main"><span class="badge badge-gomulu">Gömülü</span> Bölüm sonu soruları ve seçici cevap tuzağı</span></summary>
+      <div class="details-body">
+        <p>Hoca cevaplarda çok seçici — yüzeysel/günlük dille geçiştirme; <strong>kitaptaki bölüm sonu sorularını</strong> birebir teknik terimlerle, eksiksiz ve adım adım cevaplamaya alış.</p>
+      </div>
+    </details>
+
+    <div class="notes-head">
+      <h3>Kişisel notlar</h3>
+      <span class="save-status" id="notes-save-status">Otomatik kayıt aktif</span>
+    </div>
+    <textarea id="personal-notes" placeholder="Örn. Dosya Org. yarınki tekrar dersinden kesin kapsam, Gömülü zor bölüm sonu soruları, Kriptoloji el hesabı notları..."></textarea>
+
+    <label class="done"><input type="checkbox" class="sec-done" id="sec-s5">Bu bölümü tamamladım</label>
+  </section>
+
+  <!-- 06 / 06: Pomodoro 50/10 & Kısa Kurallar -->
+  <section id="s6">
+    <h2><span>06 / 06</span>Odak zamanlayıcı · 50 / 10 Pomodoro</h2>
+    <p class="muted">Her 50 dakikalık odak bloğunun ardından 10 dakika mola ver.</p>
+
+    <div id="timer">
+      <output id="timer-display">50:00</output>
+      <button type="button" class="mode-btn active" id="mode-focus">50 dk Odak</button>
+      <button type="button" class="mode-btn" id="mode-break">10 dk Mola</button>
+      <button type="button" class="btn-lime" id="timer-toggle">Başlat</button>
+      <button type="button" id="timer-reset">Sıfırla</button>
+    </div>
+
+    <div class="hint">
+      <strong>Aktif çalışma kuralları</strong>
+      <ul class="tactics-list">
+        <li><strong>VTYS SQL:</strong> Cevaba bakmadan önce kağıda/editöre kendin yaz, sonra doğru çözümle kıyasla.</li>
+        <li><strong>Gömülü kitap:</strong> Sadece özet değil, her bölümün <em>bölüm sonu sorularına</em> kitaptaki teknik terimlerle eksiksiz cevap çıkar (hoca cevaplarda çok seçici).</li>
+        <li><strong>Kriptoloji:</strong> Mod 2 matris, kuvvet tablosundan ters eleman ve AES anahtar planlamayı kendi elinle çöz.</li>
+        <li><strong>İBE I:</strong> 29 Aralık akşamı <a href="https://efe-senel.github.io/IBE/final/" target="_blank" rel="noopener noreferrer">İBE Final Notu ↗</a> içindeki 08. bölüm 60 dk denemesini süre tutarak kağıda yaz.</li>
+      </ul>
+    </div>
+
+    <label class="done"><input type="checkbox" class="sec-done" id="sec-s6">Bu bölümü tamamladım</label>
+  </section>
+</main>
+
+<footer>
+  İlerleme, gece/gündüz tercihi ve notlar yalnızca bu tarayıcının <code>localStorage</code> alanında saklanır · İnternet olmadan çalışır.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY_CHECKS = "final_plan_checks_2026_v2";
+  const STORAGE_KEY_NOTES = "final_plan_notes_2026_v1";
+  const STORAGE_KEY_SECTIONS = "final_plan_sections_2026_v1";
+  const STORAGE_KEY_THEME = "final_plan_theme_2026_v1";
+
+  const taskCheckboxes = Array.from(document.querySelectorAll('.task-item input[type="checkbox"]'));
+  const secCheckboxes = Array.from(document.querySelectorAll("input.sec-done"));
+  const dayCards = Array.from(document.querySelectorAll("details.day-card"));
+  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+  const meterEl = document.getElementById("meter");
+  const progressEl = document.getElementById("progress");
+  const emptyFilterMsg = document.getElementById("empty-filter-msg");
+  const toggleAccordionsBtn = document.getElementById("toggle-accordions-btn");
+  const resetProgressBtn = document.getElementById("reset-progress-btn");
+  const printBtn = document.getElementById("print-btn");
+  const navSelect = document.getElementById("nav-select");
+  const themeBtn = document.getElementById("theme");
+  const notesEl = document.getElementById("personal-notes");
+  const notesStatusEl = document.getElementById("notes-save-status");
+
+  // --- Safe localStorage helpers ---
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (err) {
+      // Storage disabled/full; ignore gracefully.
+    }
+  }
+
+  function loadString(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveString(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (err) {
+      // Ignore storage error.
+    }
+  }
+
+  // --- Dark / Light theme ---
+  function applyTheme(isDark) {
+    document.body.classList.toggle("dark", isDark);
+    if (themeBtn) themeBtn.textContent = isDark ? "Gündüz" : "Gece";
+  }
+
+  const savedTheme = loadString(STORAGE_KEY_THEME);
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(savedTheme ? savedTheme === "dark" : Boolean(prefersDark));
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      const nextDark = !document.body.classList.contains("dark");
+      applyTheme(nextDark);
+      saveString(STORAGE_KEY_THEME, nextDark ? "dark" : "light");
+    });
+  }
+
+  // --- Header select navigation ---
+  if (navSelect) {
+    navSelect.addEventListener("change", function () {
+      const target = document.getElementById(navSelect.value);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      navSelect.selectedIndex = 0;
+    });
+  }
+
+  // --- Checkboxes & Progress ---
+  let savedChecks = loadJSON(STORAGE_KEY_CHECKS, {});
+  if (typeof savedChecks !== "object" || savedChecks === null) savedChecks = {};
+
+  let savedSections = loadJSON(STORAGE_KEY_SECTIONS, {});
+  if (typeof savedSections !== "object" || savedSections === null) savedSections = {};
+
+  function updateProgressUI() {
+    const totalTasks = taskCheckboxes.length;
+    let doneTasks = 0;
+
+    taskCheckboxes.forEach(function (cb) {
+      const item = cb.closest(".task-item");
+      if (cb.checked) {
+        doneTasks += 1;
+        if (item) item.classList.add("is-done");
+      } else {
+        if (item) item.classList.remove("is-done");
+      }
+    });
+
+    const totalSec = secCheckboxes.length;
+    const doneSec = secCheckboxes.filter(function (c) { return c.checked; }).length;
+    const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+    if (meterEl) meterEl.style.width = pct + "%";
+    if (progressEl) {
+      progressEl.textContent = doneTasks + " / " + totalTasks + " görev · " + doneSec + " / " + totalSec + " bölüm tamamlandı";
+    }
+
+    dayCards.forEach(function (card) {
+      const cardBoxes = Array.from(card.querySelectorAll('.task-item input[type="checkbox"]'));
+      const cardDone = cardBoxes.filter(function (c) { return c.checked; }).length;
+      const counter = card.querySelector(".day-count");
+      if (counter) counter.textContent = cardDone + "/" + cardBoxes.length;
+      card.classList.toggle("all-done", cardBoxes.length > 0 && cardDone === cardBoxes.length);
+    });
+  }
+
+  taskCheckboxes.forEach(function (cb) {
+    if (savedChecks[cb.id]) cb.checked = true;
+    cb.addEventListener("change", function () {
+      savedChecks[cb.id] = cb.checked;
+      saveJSON(STORAGE_KEY_CHECKS, savedChecks);
+      updateProgressUI();
+    });
+  });
+
+  secCheckboxes.forEach(function (cb) {
+    if (savedSections[cb.id]) cb.checked = true;
+    cb.addEventListener("change", function () {
+      savedSections[cb.id] = cb.checked;
+      saveJSON(STORAGE_KEY_SECTIONS, savedSections);
+      updateProgressUI();
+    });
+  });
+
+  updateProgressUI();
+
+  // --- Course filtering ---
+  function applyFilter(filter) {
+    let visibleTasks = 0;
+
+    dayCards.forEach(function (card) {
+      const items = Array.from(card.querySelectorAll(".task-item"));
+      let cardVisible = 0;
+
+      items.forEach(function (item) {
+        const courses = (item.getAttribute("data-course") || "").split(/\s+/);
+        const match = filter === "all" || courses.indexOf(filter) !== -1;
+        item.classList.toggle("is-hidden", !match);
+        if (match) {
+          cardVisible += 1;
+          visibleTasks += 1;
+        }
+      });
+
+      card.classList.toggle("is-hidden", cardVisible === 0);
+      if (cardVisible > 0 && filter !== "all") {
+        card.open = true;
+      }
+    });
+
+    if (emptyFilterMsg) emptyFilterMsg.hidden = visibleTasks !== 0;
+    syncAccordionButtonLabel();
+  }
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filterButtons.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      applyFilter(btn.getAttribute("data-filter") || "all");
+    });
+  });
+
+  // --- Toggle all day accordions ---
+  function syncAccordionButtonLabel() {
+    if (!toggleAccordionsBtn) return;
+    const visible = dayCards.filter(function (c) { return !c.classList.contains("is-hidden"); });
+    const anyOpen = visible.some(function (c) { return c.open; });
+    toggleAccordionsBtn.textContent = anyOpen ? "Kartları kapat" : "Kartları aç";
+  }
+
+  if (toggleAccordionsBtn) {
+    toggleAccordionsBtn.addEventListener("click", function () {
+      const visible = dayCards.filter(function (c) { return !c.classList.contains("is-hidden"); });
+      const shouldOpen = !visible.some(function (c) { return c.open; });
+      visible.forEach(function (c) { c.open = shouldOpen; });
+      syncAccordionButtonLabel();
+    });
+  }
+
+  dayCards.forEach(function (card) {
+    card.addEventListener("toggle", syncAccordionButtonLabel);
+  });
+
+  // --- Reset progress (keeps notes) ---
+  if (resetProgressBtn) {
+    resetProgressBtn.addEventListener("click", function () {
+      if (!window.confirm("Tüm işaretli görevler ve bölüm tamamlamaları sıfırlansın mı? (Kişisel notların korunur.)")) {
+        return;
+      }
+      savedChecks = {};
+      savedSections = {};
+      saveJSON(STORAGE_KEY_CHECKS, savedChecks);
+      saveJSON(STORAGE_KEY_SECTIONS, savedSections);
+      taskCheckboxes.forEach(function (cb) { cb.checked = false; });
+      secCheckboxes.forEach(function (cb) { cb.checked = false; });
+      updateProgressUI();
+    });
+  }
+
+  // --- Print button ---
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+  }
+
+  // --- Auto-saving notes ---
+  let saveTimer = null;
+  if (notesEl) {
+    notesEl.value = loadString(STORAGE_KEY_NOTES) || "";
+    notesEl.addEventListener("input", function () {
+      if (notesStatusEl) notesStatusEl.textContent = "Kaydediliyor...";
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        saveString(STORAGE_KEY_NOTES, notesEl.value);
+        if (notesStatusEl) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          notesStatusEl.textContent = "Kaydedildi (" + hh + ":" + mm + ")";
+        }
+      }, 300);
+    });
+  }
+
+  // --- Drift-free Pomodoro 50 / 10 timer ---
+  const timerDisplay = document.getElementById("timer-display");
+  const timerToggle = document.getElementById("timer-toggle");
+  const timerReset = document.getElementById("timer-reset");
+  const modeFocusBtn = document.getElementById("mode-focus");
+  const modeBreakBtn = document.getElementById("mode-break");
+
+  const defaultDocTitle = document.title;
+  let timerMode = "focus";
+  let modeSeconds = 50 * 60;
+  let left = modeSeconds;
+  let endTime = 0;
+
+  function pad(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function playBeep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 660;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.5);
+    } catch (err) {
+      // Ignore audio errors.
+    }
+  }
+
+  function drawTimer() {
+    const formatted = pad(Math.floor(left / 60)) + ":" + pad(left % 60);
+    if (timerDisplay) {
+      timerDisplay.textContent = formatted;
+      timerDisplay.classList.toggle("is-break", timerMode === "break");
+    }
+    if (timerToggle) {
+      timerToggle.textContent = endTime ? "Duraklat" : left === modeSeconds ? "Başlat" : left > 0 ? "Sürdür" : "Bitti";
+      timerToggle.disabled = !left;
+    }
+    document.title = endTime ? "(" + formatted + ") " + defaultDocTitle : defaultDocTitle;
+  }
+
+  function setMode(mode) {
+    endTime = 0;
+    timerMode = mode;
+    modeSeconds = (mode === "focus" ? 50 : 10) * 60;
+    left = modeSeconds;
+    if (modeFocusBtn) modeFocusBtn.classList.toggle("active", mode === "focus");
+    if (modeBreakBtn) modeBreakBtn.classList.toggle("active", mode === "break");
+    drawTimer();
+  }
+
+  function tick() {
+    if (!endTime) return;
+    left = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    if (!left) {
+      endTime = 0;
+      drawTimer();
+      playBeep();
+      const msg = timerMode === "focus"
+        ? "50 dakikalık odak bloğu bitti! 10 dakika mola verebilirsin."
+        : "10 dakikalık mola bitti! Yeni bloğa hazır mısın?";
+      setTimeout(function () { window.alert(msg); }, 50);
+      return;
+    }
+    drawTimer();
+  }
+
+  if (modeFocusBtn) modeFocusBtn.addEventListener("click", function () { setMode("focus"); });
+  if (modeBreakBtn) modeBreakBtn.addEventListener("click", function () { setMode("break"); });
+  if (timerReset) timerReset.addEventListener("click", function () { setMode(timerMode); });
+  if (timerToggle) {
+    timerToggle.addEventListener("click", function () {
+      tick();
+      endTime = endTime ? 0 : Date.now() + left * 1000;
+      drawTimer();
+    });
+  }
+
+  setInterval(tick, 500);
+  drawTimer();
+  syncAccordionButtonLabel();
+})();
+</script>
+</body>
+</html>
